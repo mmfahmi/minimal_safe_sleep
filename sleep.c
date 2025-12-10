@@ -95,10 +95,9 @@ int main(int argc, char *argv[]){
 	return 0;
 }
 
-void exit(int code){
+__attribute__((noreturn)) void exit(int code){
 	syscall1(SYS_exit, code);
-	
-	for(;;){}
+    __builtin_unreachable();
 }
 
 __attribute__((naked)) void _start(){
