@@ -30,10 +30,12 @@ long syscall2(long number, long arg1, long arg2, long arg3){
 long add(long num1, long num2){
     long result = 0;
     __asm__ __volatile__(
-        "add %1, %2\n"
-        "mov %2, %0\n"
+        "mov %1, %%rax\n"
+        "add %2, %%rax\n"
+        "mov %%rax, %0\n"
         : "=r" (result)
         : "r" (num1), "r" (num2)
+        : "%rax"
     );
 
     return result;
